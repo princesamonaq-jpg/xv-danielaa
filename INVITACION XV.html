@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XV Años de Daniela</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    
+
+<!-- Modal -->
+<div id="overlay">
+    <div id="bienvenida">
+        <h1>Bienvenidos</h1>
+        <p>Gracias por acompañarme en este momento tan especial</p>
+        <button id="btnEntrar" onclick="cerrarBienvenida()">𝓔𝓷𝓽𝓻𝓪𝓻 ♡</button>
+    </div>
+</div>
+
+<!-- Música -->
+<div id="music-box">
+    🎵
+    <button onclick="toggleMusic()">▶</button>
+</div>
+<audio id="music" src="Drake - Yebba’s Heartbreak (Lyrics + Sub Español) [PQt4iWcIza4].mp3" loop autoplay muted></audio>
+
+<!-- Invitación -->
+<div class="card">
+    <h1>Mis XV Años</h1>
+    <h2>Daniela</h2>
+
+    <p>He aprendido que estar con quienes quiero es suficiente para ser feliz.
+    Ten por seguro que el tiempo y las letras se borrarán pero el recuerdo de tu presencia está
+    noche nunca lo olvidaré.</p>
+
+    <section class="countdown">
+        ⏳ Faltan<br>
+        <span id="d">00</span>d ·
+        <span id="h">00</span>h ·
+        <span id="m">00</span>m ·
+        <span id="s">00</span>s
+    </section>
+
+    <section>
+        <h2>Familia</h2>
+        <p><big><strong>Mis padres:</strong><br> Maria Cristina Ayala Maldonado
+             <br>& 
+             <br>Armando Colin Roldan</strong></big></p>
+        <p><big><strong>Padrinos:</strong><br> Araceli Vazquez Maldonado
+             <br>&
+              <br>Edgar Enrique Garfias</strong></big></p>
+    </section>
+
+    <section>
+        <h2>FECHA</h2>
+        <p><big><strong>06 de Junio de 2026</strong></big></p>
+    </section>
+
+    <section>
+        <h2>HORA</h2>
+        <p><big><strong> 02:00 PM</strong></big></p>
+    </section>
+
+    <section>
+    <h2>MISA</h2>
+    <p>
+📍 Cerrito de Tepexpan,  
+Casa de San Juan Diego,  
+Cuautitlán Izcalli, Estado de México
+</p>
+
+
+    <!-- Imagen del lugar -->
+    <img src="iglesia.jpg" alt="Santuario El Cerrito" class="img-lugar">
+
+    <!-- Ubicación (Google Maps) -->
+    <div class="mapa">
+    <iframe
+        src="https://www.google.com/maps?q=Santuario+El+Cerrito+Casa+de+San+Juan+Diego&output=embed"
+        loading="lazy">
+    </iframe>
+</div>
+
+</section>
+
+<section>
+    <h2>SALON</h2>
+    <p>
+📍 SALON EL SABINO, San Mateo
+Iztacalco, Estado de Mexico
+</p>
+
+
+    <!-- Imagen del lugar -->
+    <img src="salon.jpg" alt="Salon El Sabino" class="img-lugar">
+
+    <!-- Ubicación (Google Maps) -->
+    <div class="mapa">
+    <iframe
+        src="https://www.google.com/maps?q=SALON+EL+SABINO&output=embed"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+</div>
+
+<section>
+        <h2>SUGERENCIA DE REGALO</h2>
+
+        <img src="regaloo-removebg-preview.png" alt="REGALO EN EFECTIVO" class="img-lugar">
+
+        <p><big><strong> Tu presencia es lo más
+importante, pero si deseas
+obsequiarme algo y no sabes qué,
+agradecería que fuera en <big>EFECTIVO</big>.</strong></big></p>
+    </section>
+
+  <img src="vestidito-removebg-preview.png" alt="MIS XV Daniela" class="img-lugar">
+
+
+    <section>
+       <a class="btn" href="https://wa.me/5215637650873?text=Confirmo+mi+asistencia+a+los+XV+de+Daniela" target="_blank">
+    Confirmar asistencia ♡
+       </a>
+
+        </a>
+    </section>
+
+    <footer>
+        <strong><big>Tu presencia será el mejor regalo</big></strong>
+    </footer>
+</div>
+
+<script>
+function cerrarBienvenida() {
+    const music = document.getElementById("music");
+    music.muted = false;
+    music.play();
+    playing = true;
+    document.getElementById("overlay").style.display = "none";
+}
+
+const music = document.getElementById("music");
+let playing = false;
+
+function toggleMusic() {
+    if (!playing) {
+        music.play();
+    } else {
+        music.pause();
+    }
+    playing = !playing;
+}
+
+const eventDate = new Date("June 6, 2026 14:00:00").getTime();
+
+setInterval(() => {
+    let now = new Date().getTime();
+    let diff = eventDate - now;
+
+    document.getElementById("d").innerText = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("h").innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    document.getElementById("m").innerText = Math.floor((diff % (1000*60*60)) / (1000*60));
+    document.getElementById("s").innerText = Math.floor((diff % (1000*60)) / 1000);
+}, 1000);
+</script>
+
+
+</body>
+</html>
